@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Experiment outputs, caches and local data
+exp_outputs/
+.litellm_cache/
+indexes/
+third_party/
+datasets/finance_agent.json
+run_conf/dataset/finance-agent.yaml
+.DS_Store
+
+# The package has a module named env
+!agent_scaling/env/
+.function_cache/

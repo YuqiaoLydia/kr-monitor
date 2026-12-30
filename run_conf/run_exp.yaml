@@ -1,0 +1,22 @@
+defaults:
+  - _self_
+  - agent: kr_rstop
+  - dataset: browsecomp-plus
+
+llm:
+  model: openai/gpt-4o-mini
+  params:
+    temperature: 0.0
+
+log_langfuse: false
+use_disk_cache: false
+num_workers: 1
+debug: false
+max_instances: null
+run_name: ${hydra:runtime.choices.agent}_${llm.model}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+
+hydra:
+  verbose: false
+  run:
+    dir: exp_outputs/${dataset.dataset_id}/${hydra:runtime.choices.agent}/${llm.model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+hydra/job_logging: disabled

@@ -1,0 +1,37 @@
+# K/R guidance only
+name: multi-agent-centralized
+prompts:
+  lead_agent:
+    local_path: prompts/multi-agent/lead_agent_kr.yaml
+  subagent:
+    local_path: prompts/multi-agent/subagent_kr.yaml
+
+# Centralized multi-agent parameters
+n_base_agents: 3
+min_iterations_per_agent: 3
+max_iterations_per_agent: 15
+max_rounds: 10
+task_blurb: "task coordinator"
+min_successes_to_stop: 2
+synthesize_if_findings: true
+
+# Execution control parameters
+max_execution_time: 600  # Total orchestration time limit in seconds
+worker_timeout: 300      # Per-worker timeout
+
+# Memory management parameters
+max_findings: 100
+
+# Communication strategy configuration
+communication:
+  strategy: orchestrated
+  config_path: communication/orchestrated.yaml
+
+# K/R monitor
+kr_monitor:
+  natural_completion: false
+  r_stop: false
+  k_veto: false
+  patience: 3
+  min_depth: 4
+  break_on_loop_warning: false
